@@ -47,7 +47,7 @@
   .brand-mark{ width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg, var(--teal), var(--navy)); display:flex; align-items:center; justify-content:center; font-size:1rem; color:#fff; }
   .nav-links{ display:flex; gap:28px; font-size:0.9rem; color:var(--muted); font-weight:600; }
   .nav-links a:hover{ color:var(--navy); }
-  .nav-cta{ background:linear-gradient(135deg, var(--teal), var(--teal-deep)); color:var(--navy); padding:11px 22px; border-radius:100px; font-weight:800; font-size:0.86rem; box-shadow:0 8px 20px rgba(34,211,166,0.35); border:none; cursor:pointer; }
+  .nav-cta{ background:linear-gradient(135deg, var(--teal), var(--teal-deep)); color:var(--navy); padding:11px 22px; border-radius:100px; font-weight:800; font-size:0.86rem; box-shadow:0 8px 20px rgba(34,211,166,0.35); border:none; cursor:pointer; display:inline-block; }
   @media (max-width:860px){ .nav-links{display:none;} }
 
   /* HERO */
@@ -84,13 +84,13 @@
     background:linear-gradient(135deg, var(--teal), var(--teal-deep));
     color:var(--navy); font-weight:800; padding:16px 30px; border-radius:100px; font-size:1rem;
     box-shadow:0 16px 36px rgba(34,211,166,0.38); transition:transform .22s ease, box-shadow .22s ease;
-    border:none; cursor:pointer; display:inline-block; position:relative;
+    border:none; cursor:pointer; display:inline-block; position:relative; text-align:center;
   }
   .btn-primary:hover{ transform:translateY(-2px) scale(1.01); box-shadow:0 20px 44px rgba(34,211,166,0.52); }
   .btn-secondary{
     background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.22);
     font-weight:700; padding:15px 24px; border-radius:100px; font-size:0.95rem; cursor:pointer;
-    transition:background .2s ease;
+    transition:background .2s ease; display:inline-block;
   }
   .btn-secondary:hover{ background:rgba(255,255,255,0.15); }
 
@@ -102,29 +102,32 @@
   .hero-stats .stat b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:1.5rem; color:#fff; }
   .hero-stats .stat span{ font-size:0.78rem; color:var(--muted-lt); }
 
-  /* HERO VISUAL */
+  /* HERO VISUAL (CLICKABLE OFFER CARDS) */
   .hero-visual{ position:relative; height:450px; transform-style:preserve-3d; }
   .offer-card{
-    position:absolute; width:245px; left:50%; top:50%;
+    display:block; position:absolute; width:245px; left:50%; top:50%;
     background:linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
     border:1px solid var(--glass-border); backdrop-filter:blur(14px);
     border-radius:20px; padding:22px; color:#fff;
     box-shadow:0 30px 60px rgba(0,0,0,0.4);
-    transform-style:preserve-3d; transition:transform .4s ease;
+    transform-style:preserve-3d; transition:transform .3s ease, border-color .3s ease; cursor:pointer;
   }
+  .offer-card:hover{ border-color:var(--teal); }
   .offer-card .oc-lender{ font-size:0.72rem; color:var(--muted-lt); text-transform:uppercase; letter-spacing:0.08em; }
   .offer-card .oc-amount{ font-family:'Space Grotesk',sans-serif; font-size:1.7rem; font-weight:700; margin-top:6px; }
   .offer-card .oc-apr{ margin-top:12px; display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted-lt); border-top:1px solid rgba(255,255,255,0.1); padding-top:12px; }
   .offer-card .oc-apr b{ color:var(--teal); font-size:0.95rem; }
+  .offer-card .oc-cta{ display:block; margin-top:12px; font-size:0.76rem; font-weight:700; color:var(--gold); }
   .offer-card.c1{ transform:translate(-50%,-50%) rotate(-10deg) translateX(-90px) translateY(10px); z-index:1; }
   .offer-card.c2{ transform:translate(-50%,-50%) rotate(-2deg) translateY(-30px); z-index:3; box-shadow:0 40px 80px rgba(0,0,0,0.5); border-color:rgba(34,211,166,0.55); }
   .offer-card.c3{ transform:translate(-50%,-50%) rotate(9deg) translateX(90px) translateY(20px); z-index:2; }
+  .offer-card.c2:hover{ transform:translate(-50%,-50%) rotate(0deg) translateY(-36px) scale(1.03); }
 
   .toast{
-    position:absolute; left:0; bottom:6%; background:#fff; color:var(--ink); border-radius:16px;
-    padding:12px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    display:flex; position:absolute; left:0; bottom:6%; background:#fff; color:var(--ink); border-radius:16px;
+    padding:12px 16px; align-items:center; gap:12px; box-shadow:0 20px 40px rgba(0,0,0,0.25);
     font-size:0.82rem; max-width:270px; opacity:0; transform:translateY(14px);
-    transition:opacity .5s ease, transform .5s ease;
+    transition:opacity .5s ease, transform .5s ease; cursor:pointer;
   }
   .toast.show{ opacity:1; transform:translateY(0); }
   .toast .tick{ width:32px; height:32px; border-radius:50%; background:var(--teal); color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0; }
@@ -148,7 +151,7 @@
   .section-head p{ color:var(--muted); margin-top:14px; line-height:1.7; }
   .section.navy .section-head p{ color:var(--muted-lt); }
 
-  /* CALCULATOR + APPLICATION FORM */
+  /* CALCULATOR + OFFER ROUTING */
   .calc-panel{
     display:grid; grid-template-columns:1.05fr 0.95fr; gap:0; border-radius:28px; overflow:hidden;
     box-shadow:0 30px 70px rgba(10,24,48,0.15); background:#fff;
@@ -176,22 +179,8 @@
   .quick-app-box{
     margin-top:24px; padding-top:22px; border-top:1px solid rgba(10,24,48,0.09);
   }
-  .quick-app-box h4{ font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:14px; color:var(--navy); }
-  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:560px){ .form-grid{ grid-template-columns:1fr; } }
-  .field{ display:flex; flex-direction:column; gap:6px; }
-  .field.full{ grid-column:1 / -1; }
-  .field label{ font-size:0.78rem; font-weight:700; color:var(--ink); }
-  .field input, .field select, .field textarea{
-    width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(10,24,48,0.16);
-    background:var(--ice); color:var(--ink); font-size:0.9rem;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--teal-deep); background:#fff; }
-  .consent-row{
-    display:flex; gap:10px; align-items:flex-start; margin-top:14px;
-    font-size:0.75rem; color:var(--muted); line-height:1.5;
-  }
-  .consent-row input[type=checkbox]{ margin-top:2px; width:16px; height:16px; flex-shrink:0; accent-color:var(--teal-deep); }
+  .quick-app-box h4{ font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; color:var(--navy); }
+  .quick-app-box p.helper{ font-size:0.85rem; color:var(--muted); line-height:1.6; margin-bottom:16px; }
   .inline-link{ color:var(--teal-deep); font-weight:700; text-decoration:underline; background:none; border:none; padding:0; cursor:pointer; font-size:inherit; }
 
   .calc-result{ background:linear-gradient(160deg, var(--navy), var(--navy-3)); color:#fff; padding:42px 36px; display:flex; flex-direction:column; justify-content:center; position:relative; }
@@ -223,25 +212,26 @@
   @media (max-width:860px){ .features-grid{ grid-template-columns:1fr 1fr; } }
   @media (max-width:560px){ .features-grid{ grid-template-columns:1fr; } }
   .feature-card{
-    background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:20px; padding:30px 26px;
-    transition:transform .25s ease, border-color .25s ease; transform-style:preserve-3d; will-change:transform;
+    display:block; background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:20px; padding:30px 26px;
+    transition:transform .25s ease, border-color .25s ease; transform-style:preserve-3d; will-change:transform; cursor:pointer;
   }
-  .feature-card:hover{ border-color:rgba(34,211,166,0.45); }
+  .feature-card:hover{ border-color:rgba(34,211,166,0.55); }
   .feature-icon{ width:48px; height:48px; border-radius:14px; margin-bottom:16px; background:linear-gradient(135deg, var(--teal), var(--gold)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:var(--navy); font-weight:800; transform:translateZ(28px); }
   .feature-card h3{ font-size:1.08rem; margin-bottom:10px; transform:translateZ(18px); }
   .feature-card p{ color:var(--muted-lt); font-size:0.9rem; line-height:1.6; transform:translateZ(10px); }
 
-  /* USE CASES */
+  /* USE CASES (CLICKABLE CARDS) */
   .usecase-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
   @media (max-width:860px){ .usecase-grid{ grid-template-columns:1fr 1fr; } }
   .usecase-card{
-    background:#fff; border:1px solid rgba(10,24,48,0.07); border-radius:20px; padding:28px 22px;
-    text-align:center; transition:transform .25s ease, box-shadow .25s ease;
+    display:block; background:#fff; border:1px solid rgba(10,24,48,0.07); border-radius:20px; padding:28px 22px;
+    text-align:center; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; cursor:pointer;
   }
-  .usecase-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px rgba(10,24,48,0.1); }
+  .usecase-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px rgba(10,24,48,0.1); border-color:var(--teal-deep); }
   .usecase-card .uc-ic{ width:52px; height:52px; border-radius:50%; background:var(--ice-2); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 16px; }
   .usecase-card h3{ font-size:1rem; margin-bottom:8px; }
   .usecase-card p{ font-size:0.84rem; color:var(--muted); line-height:1.5; }
+  .usecase-card .uc-link{ display:inline-block; margin-top:12px; font-size:0.8rem; font-weight:700; color:var(--teal-deep); }
 
   /* STATS */
   .stats-bar{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
@@ -292,7 +282,7 @@
   .sticky-cta .sc-text span{ display:block; font-weight:500; font-size:0.76rem; color:var(--muted); }
   @media (max-width:600px){ .sticky-cta .sc-text span{ display:none; } }
 
-  /* COMPREHENSIVE FOOTER */
+  /* FOOTER */
   footer{ padding:60px 0 96px; color:var(--muted); font-size:0.84rem; background:#fff; border-top:1px solid rgba(10,24,48,0.08); }
   .foot-grid{
     display:grid; grid-template-columns:1.3fr 0.9fr 1.1fr 1.1fr; gap:32px;
@@ -321,7 +311,7 @@
     font-size:0.78rem; color:#64748b;
   }
 
-  /* MODALS (APPLICATION FORM & LEGAL/CONTACT POPUP) */
+  /* LEGAL / CONTACT POPUP */
   .modal-backdrop{
     position:fixed; inset:0; z-index:200; background:rgba(10,24,48,0.72); backdrop-filter:blur(6px);
     display:none; align-items:center; justify-content:center; padding:18px;
@@ -353,6 +343,15 @@
   .legal-body ul{ margin:8px 0 14px 20px; }
   .legal-body li{ margin-bottom:6px; }
 
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px){ .form-grid{ grid-template-columns:1fr; } }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{ font-size:0.78rem; font-weight:700; color:var(--ink); }
+  .field input, .field select, .field textarea{
+    width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(10,24,48,0.16);
+    background:var(--ice); color:var(--ink); font-size:0.9rem;
+  }
   .status-banner{
     margin-top:16px; padding:16px; border-radius:14px;
     background:rgba(34,211,166,0.14); border:1px solid var(--teal-deep); color:var(--navy);
@@ -372,15 +371,15 @@
 
 <nav>
   <div class="wrap">
-    <a href="#" class="brand"><span class="brand-mark">$</span> Super Personal Finder</a>
+    <a href="https://superpersonalfinder.com/?aff93711" class="brand" rel="nofollow sponsored"><span class="brand-mark">$</span> Super Personal Finder</a>
     <div class="nav-links">
       <a href="#how">How It Works</a>
-      <a href="#calculator">Calculator &amp; Form</a>
+      <a href="#calculator">Calculator</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#footerInfo">Contact</a>
     </div>
-    <button type="button" class="nav-cta" onclick="openApplyModal()">Apply Now</button>
+    <a href="https://superpersonalfinder.com/?aff93711" class="nav-cta" rel="nofollow sponsored">Check My Rate</a>
   </div>
 </nav>
 
@@ -392,7 +391,7 @@
       <h1>Compare Personal Loan Offers Up To <span class="hl">$50,000</span> In Minutes</h1>
       <p class="sub">Answer a few quick questions and get matched with participating US lenders competing for your business — with no impact to your credit score to check your rate.</p>
       <div class="hero-ctas">
-        <button type="button" class="btn-primary" onclick="openApplyModal()">Check My Rate — It's Free →</button>
+        <a href="https://superpersonalfinder.com/?aff93711" class="btn-primary" rel="nofollow sponsored">Check My Rate — It's Free →</a>
         <a href="#calculator" class="btn-secondary">Estimate Payment</a>
       </div>
       <div class="micro-trust">
@@ -408,28 +407,31 @@
     </div>
 
     <div class="hero-visual" id="heroVisual">
-      <div class="offer-card c1">
+      <a href="https://superpersonalfinder.com/?aff93711" class="offer-card c1" rel="nofollow sponsored">
         <div class="oc-lender">Lender Match A</div>
         <div class="oc-amount">$12,000</div>
         <div class="oc-apr"><span>Est. APR</span><b>7.99%</b></div>
-      </div>
-      <div class="offer-card c2">
+        <span class="oc-cta">View Offer →</span>
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="offer-card c2" rel="nofollow sponsored">
         <div class="oc-lender">Top Match</div>
         <div class="oc-amount">$25,000</div>
         <div class="oc-apr"><span>Est. APR</span><b>6.99%</b></div>
-      </div>
-      <div class="offer-card c3">
+        <span class="oc-cta">Check Rate Now →</span>
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="offer-card c3" rel="nofollow sponsored">
         <div class="oc-lender">Lender Match C</div>
         <div class="oc-amount">$40,000</div>
         <div class="oc-apr"><span>Est. APR</span><b>9.49%</b></div>
-      </div>
-      <div class="toast" id="liveToast">
+        <span class="oc-cta">View Offer →</span>
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="toast" id="liveToast" rel="nofollow sponsored">
         <div class="tick">✓</div>
         <div>
           <b>Matched in Austin, TX</b>
           <small>$18,500 personal loan request</small>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </header>
@@ -445,18 +447,18 @@
   </div>
 </div>
 
-<!-- CALCULATOR & APPLICATION FORM SECTION -->
+<!-- CALCULATOR & OFFER LAUNCH SECTION -->
 <section class="section" id="calculator">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="tag">Payment Estimator &amp; Loan Request</div>
-      <h2>Estimate Your Monthly Payment &amp; Check Offers</h2>
-      <p>Adjust your loan amount, term, and estimated APR to preview monthly payments, then submit your quick personal loan request below.</p>
+      <div class="tag">Payment Estimator &amp; Offer Match</div>
+      <h2>Estimate Your Monthly Payment &amp; Continue To Offers</h2>
+      <p>Preview estimated monthly payments below, then proceed directly to the loan offer matching page to check available options.</p>
     </div>
 
     <div class="calc-panel reveal">
       <div class="calc-form">
-        <h3>1. Customize Your Loan Parameters</h3>
+        <h3>Customize Your Loan Parameters</h3>
 
         <div class="slider-group">
           <div class="slider-label">
@@ -485,70 +487,16 @@
           <div class="slider-ticks"><span>5.99%</span><span>15%</span><span>25%</span><span>35.99%</span></div>
         </div>
 
-        <div class="quick-app-box" id="loanFormBlock">
-          <h4>2. Quick Personal Loan Application Form</h4>
-          <form id="inlineLoanForm" novalidate>
-            <div class="form-grid">
-              <div class="field">
-                <label for="fName">Full Name *</label>
-                <input type="text" id="fName" name="full_name" placeholder="Alex Morgan" required>
-              </div>
-              <div class="field">
-                <label for="fEmail">Email Address *</label>
-                <input type="email" id="fEmail" name="email" placeholder="alex@example.com" required>
-              </div>
-              <div class="field">
-                <label for="fPhone">US Mobile Phone *</label>
-                <input type="tel" id="fPhone" name="phone" placeholder="(555) 234-5678" required>
-              </div>
-              <div class="field">
-                <label for="fZip">US ZIP Code *</label>
-                <input type="text" id="fZip" name="zip_code" maxlength="10" placeholder="78701" required>
-              </div>
-              <div class="field">
-                <label for="fPurpose">Loan Purpose</label>
-                <select id="fPurpose" name="loan_purpose">
-                  <option value="Debt Consolidation">Debt Consolidation</option>
-                  <option value="Home Improvement">Home Improvement</option>
-                  <option value="Major Purchase">Major Purchase</option>
-                  <option value="Medical / Emergency">Medical / Emergency</option>
-                  <option value="Other Personal">Other Personal Expense</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fCredit">Estimated Credit Score</label>
-                <select id="fCredit" name="credit_tier">
-                  <option value="Excellent (720+)">Excellent (720+)</option>
-                  <option value="Good (660-719)" selected>Good (660–719)</option>
-                  <option value="Fair (600-659)">Fair (600–659)</option>
-                  <option value="Below 600">Below 600</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="fIncome">Annual Pre-Tax Income (USD)</label>
-                <select id="fIncome" name="annual_income">
-                  <option value="$30,000 - $49,999">$30,000 – $49,999</option>
-                  <option value="$50,000 - $79,999" selected>$50,000 – $79,999</option>
-                  <option value="$80,000 - $119,999">$80,000 – $119,999</option>
-                  <option value="$120,000+">$120,000+</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="consent-row">
-              <input type="checkbox" id="fConsent" required>
-              <label for="fConsent">
-                I agree to the <button type="button" class="inline-link" onclick="openLegalModal('terms')">Terms of Use</button>,
-                <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>,
-                <button type="button" class="inline-link" onclick="openLegalModal('econsent')">E-Consent</button>, and
-                <button type="button" class="inline-link" onclick="openLegalModal('disclosures')">Loan Disclosures</button>,
-                and authorize Super Personal Finder to share my request with participating lending partners for rate matching.
-              </label>
-            </div>
-
-            <button type="submit" class="btn-primary" style="width:100%; margin-top:18px;">Submit Request &amp; View Matches →</button>
-            <div class="status-banner" id="inlineFormStatus"></div>
-          </form>
+        <div class="quick-app-box">
+          <h4>Continue To Offer Matching</h4>
+          <p class="helper">
+            Click below to go directly to the personal loan matching flow. Review our
+            <button type="button" class="inline-link" onclick="openLegalModal('terms')">Terms of Use</button>,
+            <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>, and
+            <button type="button" class="inline-link" onclick="openLegalModal('disclosures')">Loan Disclosures</button>
+            anytime.
+          </p>
+          <a href="https://superpersonalfinder.com/?aff93711" class="btn-primary" style="width:100%;" rel="nofollow sponsored">Continue To Personal Loan Offers →</a>
         </div>
       </div>
 
@@ -562,7 +510,7 @@
           <div class="cr-row"><span>Estimated Total Repayment</span><b id="outTotal">$23,724</b></div>
           <div class="cr-row"><span>Hard Credit Inquiry</span><b>Only if you accept &amp; finalize</b></div>
         </div>
-        <button type="button" class="btn-primary" onclick="openApplyModal()">Open Full Rate Check Form →</button>
+        <a href="https://superpersonalfinder.com/?aff93711" class="btn-primary" rel="nofollow sponsored">See Matched Offers Now →</a>
         <p class="calc-note">
           Illustrative calculation only. Actual rates range from 5.99% to 35.99% APR depending on creditworthiness, loan amount, term (12–84 months), and lender criteria. See full <button type="button" class="inline-link" style="color:var(--teal);" onclick="openLegalModal('disclosures')">Loan Disclosures</button>.
         </p>
@@ -602,7 +550,7 @@
   </div>
 </section>
 
-<!-- FEATURES (NAVY 3D) -->
+<!-- FEATURES (NAVY 3D CLICKABLE) -->
 <section class="section navy">
   <div class="wrap">
     <div class="section-head reveal">
@@ -611,26 +559,26 @@
       <p>Compare personal loan terms transparently before committing to any lender agreement.</p>
     </div>
     <div class="features-grid">
-      <div class="feature-card reveal">
+      <a href="https://superpersonalfinder.com/?aff93711" class="feature-card reveal" rel="nofollow sponsored">
         <div class="feature-icon">✓</div>
         <h3>Soft Check First</h3>
         <p>Checking potential rates uses a soft credit inquiry so your credit score isn't impacted until you formally apply with a chosen lender.</p>
-      </div>
-      <div class="feature-card reveal">
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="feature-card reveal" rel="nofollow sponsored">
         <div class="feature-icon">$</div>
         <h3>Up To $50,000</h3>
         <p>Flexible borrowing amounts starting from $1,000 up to $50,000 across terms from 12 to 84 months, subject to lender approval.</p>
-      </div>
-      <div class="feature-card reveal">
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="feature-card reveal" rel="nofollow sponsored">
         <div class="feature-icon">⚡</div>
         <h3>Fast Online Flow</h3>
         <p>Mobile-friendly application flow with digital review and direct lender handoff—no branch visits or paper faxing required.</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- USE CASES -->
+<!-- USE CASES (CLICKABLE CARDS) -->
 <section class="section">
   <div class="wrap">
     <div class="section-head reveal">
@@ -639,26 +587,30 @@
       <p>Use a fixed-rate personal loan for major milestones or simplifying existing monthly bills.</p>
     </div>
     <div class="usecase-grid">
-      <div class="usecase-card reveal">
+      <a href="https://superpersonalfinder.com/?aff93711" class="usecase-card reveal" rel="nofollow sponsored">
         <div class="uc-ic">💳</div>
         <h3>Debt Consolidation</h3>
         <p>Combine high-interest credit card balances into one predictable monthly payment.</p>
-      </div>
-      <div class="usecase-card reveal">
+        <span class="uc-link">Check Rates →</span>
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="usecase-card reveal" rel="nofollow sponsored">
         <div class="uc-ic">🏡</div>
         <h3>Home Upgrades</h3>
         <p>Finance repairs, renovations, or essential appliance replacements.</p>
-      </div>
-      <div class="usecase-card reveal">
+        <span class="uc-link">Check Rates →</span>
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="usecase-card reveal" rel="nofollow sponsored">
         <div class="uc-ic">🩺</div>
         <h3>Medical Expenses</h3>
         <p>Cover out-of-pocket healthcare bills or dental treatments over time.</p>
-      </div>
-      <div class="usecase-card reveal">
+        <span class="uc-link">Check Rates →</span>
+      </a>
+      <a href="https://superpersonalfinder.com/?aff93711" class="usecase-card reveal" rel="nofollow sponsored">
         <div class="uc-ic">🚗</div>
         <h3>Major Purchases</h3>
         <p>Handle travel, moving costs, or important personal expenses with clarity.</p>
-      </div>
+        <span class="uc-link">Check Rates →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -686,7 +638,7 @@
     <div class="testi-row">
       <div class="testi-card reveal">
         <div class="stars">★★★★★</div>
-        <p class="quote">"The payment slider made it easy to test 36 vs. 60 months before submitting my request. Super clear and straightforward."</p>
+        <p class="quote">"The payment slider made it easy to test 36 vs. 60 months before checking offers. Super clear and straightforward."</p>
         <div class="testi-who">
           <div class="av" style="background:#0F2140;">JR</div>
           <div><div class="name">Jordan R.</div><div class="loc">Denver, CO</div></div>
@@ -702,7 +654,7 @@
       </div>
       <div class="testi-card reveal">
         <div class="stars">★★★★★</div>
-        <p class="quote">"Clean layout, transparent disclosures right on the page, and fast access to the loan form without hunting around."</p>
+        <p class="quote">"Clean layout, transparent disclosures right on the page, and direct access to rate matching without hunting around."</p>
         <div class="testi-who">
           <div class="av" style="background:#D99B26;">DT</div>
           <div><div class="name">Devon T.</div><div class="loc">Charlotte, NC</div></div>
@@ -746,7 +698,7 @@
     <div class="final-cta reveal">
       <h2>Ready To Check Your Personal Loan Options?</h2>
       <p>Start with a quick, free rate check up to $50,000 and review full terms and disclosures before you commit.</p>
-      <button type="button" class="btn-primary" onclick="openApplyModal()">Start My Free Rate Check →</button>
+      <a href="https://superpersonalfinder.com/?aff93711" class="btn-primary" rel="nofollow sponsored">Start My Free Rate Check →</a>
       <div class="final-trust">
         <span>✓ Free matching service</span>
         <span>✓ No obligation to accept</span>
@@ -760,11 +712,11 @@
 <div class="sticky-cta" id="stickyCta">
   <div class="wrap">
     <div class="sc-text">Compare Personal Loans Up To $50,000 <span>Soft check only • Takes ~2 minutes</span></div>
-    <button type="button" class="btn-primary" style="padding:11px 22px; font-size:0.88rem;" onclick="openApplyModal()">Apply Now →</button>
+    <a href="https://superpersonalfinder.com/?aff93711" class="btn-primary" style="padding:11px 22px; font-size:0.88rem;" rel="nofollow sponsored">Check Rate Now →</a>
   </div>
 </div>
 
-<!-- COMPLETE COMPLIANCE FOOTER -->
+<!-- FOOTER -->
 <footer id="footerInfo">
   <div class="wrap">
     <div class="foot-grid">
@@ -779,7 +731,7 @@
         <ul class="foot-list">
           <li><a href="#how">How It Works</a></li>
           <li><a href="#calculator">Payment Calculator</a></li>
-          <li><button type="button" class="foot-link-btn" onclick="openApplyModal()">Check My Rate</button></li>
+          <li><a href="https://superpersonalfinder.com/?aff93711" rel="nofollow sponsored" style="text-decoration:underline;font-weight:600;">Check My Rate</a></li>
           <li><a href="#reviews">Borrower Reviews</a></li>
           <li><a href="#faq">FAQs</a></li>
         </ul>
@@ -809,7 +761,7 @@
     </div>
 
     <div class="foot-disclosure">
-      <p><strong>Material &amp; Lender Disclosure:</strong> Super Personal Finder is not a lender, bank, or credit union, and does not make credit or loan approval decisions. We operate a free online comparison and lead-matching service that connects consumers with participating lenders and third-party lending networks. Submitting a request does not guarantee that you will be matched with a lender or approved for a loan.</p>
+      <p><strong>Material &amp; Lender Disclosure:</strong> Super Personal Finder is not a lender, bank, or credit union, and does not make credit or loan approval decisions. We operate an online comparison and lead-matching service that connects consumers with participating lenders and third-party lending networks. Submitting a request does not guarantee that you will be matched with a lender or approved for a loan.</p>
       <p><strong>APR, Terms &amp; Representative Example:</strong> Participating lenders offer personal loans from $1,000 to $50,000 with repayment terms from 12 to 84 months and Annual Percentage Rates (APRs) ranging from 5.99% to 35.99%, depending on credit profile, income, debt-to-income ratio, state availability, and lender underwriting criteria. Origination fees (typically 1%–8%) or late payment fees may apply depending on the lender. <em>Representative Example:</em> Borrowing $20,000 for 36 months at an 11.5% APR results in 36 monthly payments of approximately $659.52 and a total repayment of $23,742.72 ($3,742.72 total interest), assuming no origination fee.</p>
       <p><strong>Credit Check &amp; State Availability Notice:</strong> Initial rate checks performed by participating partners generally use a soft credit inquiry that does not affect your FICO or VantageScore. A hard credit pull may occur if you select an offer and proceed with a formal application. Service availability varies by US state; not all loan amounts or lenders are available in every state.</p>
     </div>
@@ -821,93 +773,7 @@
   </div>
 </footer>
 
-<!-- POPUP 1: APPLICATION FORM MODAL -->
-<div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 id="applyModalTitle">Personal Loan Rate Check Application</h3>
-      <button type="button" class="modal-close" aria-label="Close application form" onclick="closeModal('applyModal')">✕</button>
-    </div>
-    <form id="popupLoanForm" novalidate>
-      <div class="form-grid">
-        <div class="field">
-          <label for="mAmount">Requested Loan Amount (USD) *</label>
-          <select id="mAmount" name="loan_amount">
-            <option value="5000">$5,000</option>
-            <option value="10000">$10,000</option>
-            <option value="15000">$15,000</option>
-            <option value="20000" selected>$20,000</option>
-            <option value="25000">$25,000</option>
-            <option value="35000">$35,000</option>
-            <option value="50000">$50,000</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mTerm">Preferred Term *</label>
-          <select id="mTerm" name="loan_term">
-            <option value="12">12 Months</option>
-            <option value="24">24 Months</option>
-            <option value="36" selected>36 Months</option>
-            <option value="48">48 Months</option>
-            <option value="60">60 Months</option>
-            <option value="84">84 Months</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mName">Full Name *</label>
-          <input type="text" id="mName" name="full_name" placeholder="Jordan Taylor" required>
-        </div>
-        <div class="field">
-          <label for="mEmail">Email Address *</label>
-          <input type="email" id="mEmail" name="email" placeholder="jordan@example.com" required>
-        </div>
-        <div class="field">
-          <label for="mPhone">US Phone Number *</label>
-          <input type="tel" id="mPhone" name="phone" placeholder="(555) 890-1234" required>
-        </div>
-        <div class="field">
-          <label for="mZip">US ZIP Code *</label>
-          <input type="text" id="mZip" name="zip_code" maxlength="10" placeholder="90001" required>
-        </div>
-        <div class="field">
-          <label for="mPurpose">Loan Purpose</label>
-          <select id="mPurpose" name="loan_purpose">
-            <option value="Debt Consolidation">Debt Consolidation</option>
-            <option value="Home Improvement">Home Improvement</option>
-            <option value="Major Purchase">Major Purchase</option>
-            <option value="Medical / Emergency">Medical / Emergency</option>
-            <option value="Other Personal">Other Personal Expense</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mCredit">Estimated Credit Score</label>
-          <select id="mCredit" name="credit_tier">
-            <option value="Excellent (720+)">Excellent (720+)</option>
-            <option value="Good (660-719)" selected>Good (660–719)</option>
-            <option value="Fair (600-659)">Fair (600–659)</option>
-            <option value="Below 600">Below 600</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="consent-row">
-        <input type="checkbox" id="mConsent" required>
-        <label for="mConsent">
-          I agree to the <button type="button" class="inline-link" onclick="openLegalModal('terms')">Terms of Use</button>,
-          <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>,
-          <button type="button" class="inline-link" onclick="openLegalModal('econsent')">E-Consent</button>, and
-          <button type="button" class="inline-link" onclick="openLegalModal('disclosures')">Loan Disclosures</button>,
-          and consent to receive matching options from participating lenders.
-        </label>
-      </div>
-
-      <button type="submit" class="btn-primary" style="width:100%; margin-top:18px;">Check My Loan Matches →</button>
-      <div class="status-banner" id="popupFormStatus"></div>
-    </form>
-  </div>
-</div>
-
-<!-- POPUP 2: PRIVACY, TERMS, DISCLOSURES, ADVERTISER, E-CONSENT, CCPA & CONTACT US -->
+<!-- POPUP: PRIVACY, TERMS, DISCLOSURES, ADVERTISER, E-CONSENT, CCPA & CONTACT US -->
 <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
   <div class="modal-box">
     <div class="modal-head">
@@ -928,6 +794,8 @@
 </div>
 
 <script>
+  const OFFER_URL = 'https://superpersonalfinder.com/?aff93711';
+
   // 1. Floating coins
   const coinsEl = document.getElementById('coins');
   const coinColors = ['#22D3A6', '#F5B942', '#38BDF8'];
@@ -986,8 +854,6 @@
   const amtRange = document.getElementById('amtRange');
   const termRange = document.getElementById('termRange');
   const aprRange = document.getElementById('aprRange');
-  const mAmountSel = document.getElementById('mAmount');
-  const mTermSel = document.getElementById('mTerm');
 
   function updateSliderFill(slider) {
     const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
@@ -1064,15 +930,7 @@
     });
   });
 
-  // 8. Modals
-  function openApplyModal() {
-    const curAmt = String(amtRange.value);
-    const curTerm = String(termRange.value);
-    if ([...mAmountSel.options].some(o => o.value === curAmt)) mAmountSel.value = curAmt;
-    if ([...mTermSel.options].some(o => o.value === curTerm)) mTermSel.value = curTerm;
-    document.getElementById('applyModal').classList.add('open');
-  }
-
+  // 8. Legal / Contact Popup
   function closeModal(id) {
     document.getElementById(id).classList.remove('open');
   }
@@ -1089,55 +947,45 @@
     }
   });
 
-  // 9. Legal, Compliance & Contact Us Tabs inside Popup
   const legalSections = {
     privacy: `
       <h4>Privacy Policy</h4>
       <p><strong>Effective Date:</strong> Updated for US Loan Matching Operations</p>
-      <p>Super Personal Finder ("we," "us," or "our") respects your privacy. This Privacy Policy describes how personal information collected on this website is gathered, used, disclosed, and protected.</p>
+      <p>Super Personal Finder respects your privacy and explains how information is handled when you visit our page or proceed to <a href="${OFFER_URL}" style="text-decoration:underline;color:#0FB98F;">${OFFER_URL}</a>.</p>
       <ul>
-        <li><strong>Categories of Information Collected:</strong> Identifiers (name, email address, phone number, US ZIP code), financial/request details (desired loan amount, term, purpose, estimated credit tier, annual income range), and technical data (IP address, browser type, referral parameters).</li>
-        <li><strong>Purpose of Processing:</strong> To match your loan request with participating lenders or financial service networks, communicate status updates, prevent fraud, and comply with legal obligations.</li>
-        <li><strong>Information Sharing:</strong> By submitting a loan request, you instruct and authorize us to share your application data with participating lending partners so they can evaluate eligibility and present potential offers.</li>
-        <li><strong>Security &amp; Retention:</strong> We use SSL/TLS encryption in transit and retain records only as long as reasonably required for business, audit, and compliance purposes.</li>
+        <li><strong>Information Collected:</strong> Standard browser/device metadata, referral parameters, and any details you submit directly on the offer matching page or contact form.</li>
+        <li><strong>Partner Sharing:</strong> When you continue to a participating lender or matching partner, your information is governed by that partner's privacy policy and disclosures.</li>
+        <li><strong>Data Security:</strong> Protected using SSL/TLS encryption in transit.</li>
       </ul>
     `,
     terms: `
       <h4>Terms of Use</h4>
-      <p>By accessing Super Personal Finder or submitting any form on this website, you agree to be bound by these Terms of Use.</p>
+      <p>By accessing this site or continuing to the offer matching flow, you agree to these Terms of Use.</p>
       <ul>
-        <li><strong>Comparison Service Only:</strong> Super Personal Finder is not a lender, loan broker, or financial advisor. We do not issue loans or make credit decisions.</li>
-        <li><strong>Eligibility &amp; Accuracy:</strong> You certify that you are at least 18 years of age, reside in the United States, and submit accurate information on your own behalf.</li>
-        <li><strong>No Guarantee of Approval:</strong> Completing a form does not guarantee that you will receive a loan offer, be approved by any lender, or obtain a specific APR or loan amount.</li>
-        <li><strong>Third-Party Lender Terms:</strong> If you are connected with a lender, that lender's own terms, disclosures, and privacy policy govern your loan transaction.</li>
+        <li><strong>No Direct Lending:</strong> Super Personal Finder is a comparison and referral page, not a direct lender or credit decision-maker.</li>
+        <li><strong>Eligibility:</strong> Intended for individuals aged 18 and older residing in eligible US states.</li>
+        <li><strong>No Guarantee:</strong> Viewing loan estimators or clicking through does not guarantee loan approval, specific APRs, or funding.</li>
       </ul>
     `,
     disclosures: `
       <h4>Loan &amp; Rate Disclosures</h4>
       <ul>
-        <li><strong>Loan Amounts &amp; Terms:</strong> Requested amounts range from <strong>$1,000 to $50,000</strong> with repayment terms typically from <strong>12 to 84 months</strong>.</li>
-        <li><strong>APR Range:</strong> Estimated APRs offered by participating lenders generally range from <strong>5.99% to 35.99%</strong> based on creditworthiness, income, state law, and lender underwriting.</li>
-        <li><strong>Fees:</strong> Certain lenders may charge an origination fee (typically 1% to 8% of the loan amount) or late payment fees. Review your lender's Truth in Lending Act (TILA) disclosure carefully before accepting any loan.</li>
-        <li><strong>Credit Inquiry Notice:</strong> Initial rate checks typically use a soft credit inquiry that does not affect your credit score. Submitting a formal application directly with a lender may trigger a hard credit inquiry.</li>
+        <li><strong>Loan Amounts &amp; Terms:</strong> Typically $1,000 to $50,000 with repayment periods from 12 to 84 months.</li>
+        <li><strong>APR Range:</strong> Estimated APRs generally range from <strong>5.99% to 35.99%</strong> based on creditworthiness, income, state regulations, and lender criteria.</li>
+        <li><strong>Fees &amp; Credit Check:</strong> Origination or late fees may apply depending on the lender. Initial rate checks generally involve a soft credit pull; formal applications with a lender may result in a hard credit inquiry.</li>
       </ul>
     `,
     advertiser: `
       <h4>Advertiser &amp; Affiliate Disclosure</h4>
-      <p>Super Personal Finder operates as a free consumer comparison and lead-generation platform. We do not charge consumers a fee to submit a rate-check request.</p>
-      <p>We may receive financial compensation (such as referral fees or lead commissions) from participating lenders, financial institutions, or marketing networks when you submit a request or click through to a partner offer. Compensation may influence which offers appear or the order in which partners are matched, though we strive to present relevant options based on your submitted criteria.</p>
+      <p>We may receive affiliate or referral compensation from participating partners when users click through or submit requests via our links.</p>
     `,
     econsent: `
       <h4>E-Consent (Electronic Communications Disclosure)</h4>
-      <p>By submitting your loan request and checking the consent box, you consent to receive disclosures, notices, terms, and communications electronically from Super Personal Finder and participating lending partners.</p>
-      <ul>
-        <li><strong>Scope of Consent:</strong> Applies to all communications related to your rate-check request and any lender matching process.</li>
-        <li><strong>Hardware &amp; Software Requirements:</strong> You need an internet-connected device with a current web browser capable of viewing HTML/PDF documents and an active email address.</li>
-        <li><strong>Withdrawing Consent:</strong> You may withdraw electronic consent or request paper copies directly from any matched lender prior to signing a loan agreement.</li>
-      </ul>
+      <p>By proceeding through online loan matching steps, you consent to receive notices, disclosures, and loan documents electronically where permitted by law.</p>
     `,
     ccpa: `
       <h4>Your Privacy Choices — Do Not Sell or Share My Personal Information</h4>
-      <p>Under applicable US state privacy laws (such as the CCPA/CPRA), eligible residents have the right to opt out of the "sale" or "sharing" of personal information for cross-context behavioral advertising or third-party lead distribution.</p>
+      <p>Eligible US residents may submit a privacy opt-out request below.</p>
       <form id="ccpaForm" style="margin-top:12px;">
         <div class="form-grid">
           <div class="field">
@@ -1145,12 +993,12 @@
             <input type="text" id="ccpaName" placeholder="Your Full Name" required>
           </div>
           <div class="field">
-            <label for="ccpaEmail">Email Address Used on Request *</label>
+            <label for="ccpaEmail">Email Address *</label>
             <input type="email" id="ccpaEmail" placeholder="you@example.com" required>
           </div>
           <div class="field full">
             <label for="ccpaState">US State of Residence *</label>
-            <input type="text" id="ccpaState" placeholder="e.g., California, Texas, Virginia" required>
+            <input type="text" id="ccpaState" placeholder="e.g., California, Texas" required>
           </div>
         </div>
         <button type="submit" class="btn-primary" style="margin-top:14px; padding:12px 22px; font-size:0.9rem;">Submit Opt-Out Request</button>
@@ -1159,7 +1007,6 @@
     `,
     contact: `
       <h4>Contact Us</h4>
-      <p>Have a question about your loan request, privacy rights, or partner disclosures? Reach our support team directly below or via email.</p>
       <ul>
         <li><strong>Support Email:</strong> support@superpersonalfinder.com</li>
         <li><strong>Support Hours:</strong> Monday – Friday, 9:00 AM – 6:00 PM EST</li>
@@ -1205,7 +1052,7 @@
         status.className = 'status-banner show';
         status.style.background = 'rgba(34,211,166,0.15)';
         status.style.borderColor = '#0FB98F';
-        status.innerHTML = `<strong>Message Sent!</strong> Thank you, ${name}. Our support team will respond to <b>${email}</b> within 1 business day.`;
+        status.innerHTML = `<strong>Message Logged:</strong> Thank you, ${name}. We will reply to <b>${email}</b>.`;
         contactForm.reset();
       });
     }
@@ -1222,13 +1069,13 @@
           status.className = 'status-banner show';
           status.style.background = 'rgba(239,68,68,0.12)';
           status.style.borderColor = '#dc2626';
-          status.innerHTML = '<strong>Please complete all fields to record your opt-out preference.</strong>';
+          status.innerHTML = '<strong>Please complete all fields.</strong>';
           return;
         }
         status.className = 'status-banner show';
         status.style.background = 'rgba(34,211,166,0.15)';
         status.style.borderColor = '#0FB98F';
-        status.innerHTML = `<strong>Opt-Out Recorded:</strong> Your request for <b>${email}</b> (${state}) has been logged.`;
+        status.innerHTML = `<strong>Opt-Out Recorded:</strong> Request logged for <b>${email}</b> (${state}).`;
         ccpaForm.reset();
       });
     }
@@ -1248,64 +1095,6 @@
   }
 
   switchLegalTab('privacy');
-
-  // 10. Loan Application Form validation & submission handler
-  function handleLoanSubmit(formEl, statusEl, isPopup = false) {
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameVal = (isPopup ? document.getElementById('mName').value : document.getElementById('fName').value).trim();
-      const emailVal = (isPopup ? document.getElementById('mEmail').value : document.getElementById('fEmail').value).trim();
-      const phoneVal = (isPopup ? document.getElementById('mPhone').value : document.getElementById('fPhone').value).trim();
-      const zipVal = (isPopup ? document.getElementById('mZip').value : document.getElementById('fZip').value).trim();
-      const consentChecked = isPopup ? document.getElementById('mConsent').checked : document.getElementById('fConsent').checked;
-
-      if (!nameVal || !emailVal || !phoneVal || !zipVal) {
-        statusEl.className = 'status-banner show';
-        statusEl.style.background = 'rgba(239,68,68,0.12)';
-        statusEl.style.borderColor = '#dc2626';
-        statusEl.innerHTML = '<strong>Please complete all required fields</strong> (Name, Email, US Phone, and US ZIP Code).';
-        return;
-      }
-
-      if (!/^\d{5}(-\d{4})?$/.test(zipVal)) {
-        statusEl.className = 'status-banner show';
-        statusEl.style.background = 'rgba(239,68,68,0.12)';
-        statusEl.style.borderColor = '#dc2626';
-        statusEl.innerHTML = '<strong>Please enter a valid 5-digit US ZIP code</strong> (e.g., 78701).';
-        return;
-      }
-
-      if (!consentChecked) {
-        statusEl.className = 'status-banner show';
-        statusEl.style.background = 'rgba(239,68,68,0.12)';
-        statusEl.style.borderColor = '#dc2626';
-        statusEl.innerHTML = '<strong>Consent required:</strong> Please check the box to agree to the Terms of Use, Privacy Policy, E-Consent, and Loan Disclosures.';
-        return;
-      }
-
-      const amt = isPopup ? document.getElementById('mAmount').value : amtRange.value;
-      const term = isPopup ? document.getElementById('mTerm').value : termRange.value;
-
-      statusEl.className = 'status-banner show';
-      statusEl.style.background = 'rgba(34,211,166,0.15)';
-      statusEl.style.borderColor = '#0FB98F';
-      statusEl.innerHTML = `
-        <strong>Request Received for ${nameVal}</strong> (ZIP ${zipVal}) — Loan Request: <b>$${Number(amt).toLocaleString('en-US')}</b> over <b>${term} months</b>.<br>
-        Your soft-check matching summary is ready.
-      `;
-    });
-  }
-
-  handleLoanSubmit(
-    document.getElementById('inlineLoanForm'),
-    document.getElementById('inlineFormStatus'),
-    false
-  );
-  handleLoanSubmit(
-    document.getElementById('popupLoanForm'),
-    document.getElementById('popupFormStatus'),
-    true
-  );
 </script>
 </body>
 </html>

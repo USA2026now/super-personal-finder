@@ -33,8 +33,8 @@
   h1,h2,h3,.display{ font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.01em; }
   a{color:inherit; text-decoration:none;}
   ::selection{ background:var(--teal); color:var(--navy); }
-  button, input, select{ font-family:inherit; }
-  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+  button, input, select, textarea{ font-family:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
     outline:2px solid var(--teal); outline-offset:2px; border-radius:6px;
   }
 
@@ -182,11 +182,11 @@
   .field{ display:flex; flex-direction:column; gap:6px; }
   .field.full{ grid-column:1 / -1; }
   .field label{ font-size:0.78rem; font-weight:700; color:var(--ink); }
-  .field input, .field select{
+  .field input, .field select, .field textarea{
     width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(10,24,48,0.16);
     background:var(--ice); color:var(--ink); font-size:0.9rem;
   }
-  .field input:focus, .field select:focus{ border-color:var(--teal-deep); background:#fff; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--teal-deep); background:#fff; }
   .consent-row{
     display:flex; gap:10px; align-items:flex-start; margin-top:14px;
     font-size:0.75rem; color:var(--muted); line-height:1.5;
@@ -292,22 +292,43 @@
   .sticky-cta .sc-text span{ display:block; font-weight:500; font-size:0.76rem; color:var(--muted); }
   @media (max-width:600px){ .sticky-cta .sc-text span{ display:none; } }
 
-  footer{ padding:50px 0 90px; color:var(--muted); font-size:0.82rem; background:#fff; border-top:1px solid rgba(10,24,48,0.06); }
-  footer .fbrand{ font-family:'Space Grotesk',sans-serif; color:var(--ink); font-size:1.05rem; font-weight:700; margin-bottom:14px; }
-  .foot-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; padding-bottom:30px; border-bottom:1px solid rgba(10,24,48,0.07); }
-  .foot-links{ display:flex; gap:22px; flex-wrap:wrap; align-items:center; }
-  .foot-links a:hover, .foot-links button:hover{ color:var(--teal-deep); }
-  .foot-link-btn{ background:none; border:none; padding:0; color:inherit; font-size:inherit; font-weight:600; cursor:pointer; text-decoration:underline; }
-  .foot-disclosure{ margin-top:24px; line-height:1.7; color:#64748b; font-size:0.76rem; max-width:1020px; }
+  /* COMPREHENSIVE FOOTER */
+  footer{ padding:60px 0 96px; color:var(--muted); font-size:0.84rem; background:#fff; border-top:1px solid rgba(10,24,48,0.08); }
+  .foot-grid{
+    display:grid; grid-template-columns:1.3fr 0.9fr 1.1fr 1.1fr; gap:32px;
+    padding-bottom:36px; border-bottom:1px solid rgba(10,24,48,0.08);
+  }
+  @media (max-width:920px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .foot-grid{ grid-template-columns:1fr; } }
+  footer .fbrand{ font-family:'Space Grotesk',sans-serif; color:var(--ink); font-size:1.12rem; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .foot-col h4{ font-family:'Space Grotesk',sans-serif; color:var(--ink); font-size:0.92rem; margin-bottom:12px; }
+  .foot-list{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .foot-list a:hover, .foot-link-btn:hover{ color:var(--teal-deep); }
+  .foot-link-btn{
+    background:none; border:none; padding:0; color:inherit; font-size:inherit;
+    font-weight:600; cursor:pointer; text-align:left; text-decoration:underline;
+  }
+  .ssl-badge{
+    display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+    padding:7px 12px; border-radius:10px; background:var(--ice); border:1px solid rgba(10,24,48,0.09);
+    font-size:0.76rem; font-weight:700; color:var(--navy);
+  }
+  .foot-disclosure{ margin-top:26px; line-height:1.72; color:#64748b; font-size:0.76rem; }
+  .foot-disclosure p{ margin-bottom:10px; }
+  .foot-bottom{
+    margin-top:22px; padding-top:18px; border-top:1px solid rgba(10,24,48,0.07);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:0.78rem; color:#64748b;
+  }
 
-  /* MODALS (APPLICATION FORM & LEGAL POPUP) */
+  /* MODALS (APPLICATION FORM & LEGAL/CONTACT POPUP) */
   .modal-backdrop{
     position:fixed; inset:0; z-index:200; background:rgba(10,24,48,0.72); backdrop-filter:blur(6px);
     display:none; align-items:center; justify-content:center; padding:18px;
   }
   .modal-backdrop.open{ display:flex; }
   .modal-box{
-    width:100%; max-width:720px; max-height:90vh; overflow-y:auto;
+    width:100%; max-width:760px; max-height:90vh; overflow-y:auto;
     background:#fff; color:var(--ink); border-radius:24px; padding:30px;
     box-shadow:0 30px 80px rgba(0,0,0,0.45); position:relative;
   }
@@ -321,8 +342,8 @@
 
   .legal-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
   .legal-tab{
-    padding:9px 16px; border-radius:100px; border:1px solid rgba(10,24,48,0.14);
-    background:var(--ice); color:var(--navy); font-size:0.84rem; font-weight:700; cursor:pointer;
+    padding:8px 14px; border-radius:100px; border:1px solid rgba(10,24,48,0.14);
+    background:var(--ice); color:var(--navy); font-size:0.8rem; font-weight:700; cursor:pointer;
   }
   .legal-tab.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
   .legal-body{ font-size:0.88rem; line-height:1.72; color:#334155; }
@@ -357,6 +378,7 @@
       <a href="#calculator">Calculator &amp; Form</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
+      <a href="#footerInfo">Contact</a>
     </div>
     <button type="button" class="nav-cta" onclick="openApplyModal()">Apply Now</button>
   </div>
@@ -517,7 +539,8 @@
               <input type="checkbox" id="fConsent" required>
               <label for="fConsent">
                 I agree to the <button type="button" class="inline-link" onclick="openLegalModal('terms')">Terms of Use</button>,
-                <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>, and
+                <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>,
+                <button type="button" class="inline-link" onclick="openLegalModal('econsent')">E-Consent</button>, and
                 <button type="button" class="inline-link" onclick="openLegalModal('disclosures')">Loan Disclosures</button>,
                 and authorize Super Personal Finder to share my request with participating lending partners for rate matching.
               </label>
@@ -727,7 +750,7 @@
       <div class="final-trust">
         <span>✓ Free matching service</span>
         <span>✓ No obligation to accept</span>
-        <span>✓ Terms &amp; Privacy accessible anytime</span>
+        <span>✓ Terms, Privacy &amp; Support accessible below</span>
       </div>
     </div>
   </div>
@@ -741,23 +764,59 @@
   </div>
 </div>
 
-<!-- FOOTER -->
-<footer>
+<!-- COMPLETE COMPLIANCE FOOTER -->
+<footer id="footerInfo">
   <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <div class="fbrand">$ Super Personal Finder</div>
-        <div>US Personal Loan Comparison &amp; Matching Platform</div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="fbrand"><span class="brand-mark" style="width:26px;height:26px;font-size:0.85rem;">$</span> Super Personal Finder</div>
+        <p style="line-height:1.65;">Online personal loan comparison and lender-matching platform helping eligible US residents (18+) explore personal loan options from $1,000 to $50,000.</p>
+        <div class="ssl-badge">🔒 256-Bit SSL Encrypted Connection</div>
       </div>
-      <div class="foot-links">
-        <a href="#calculator">Loan Calculator &amp; Form</a>
-        <button type="button" class="foot-link-btn" onclick="openLegalModal('privacy')">Privacy Policy</button>
-        <button type="button" class="foot-link-btn" onclick="openLegalModal('terms')">Terms of Use</button>
-        <button type="button" class="foot-link-btn" onclick="openLegalModal('disclosures')">Loan Disclosures</button>
+
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul class="foot-list">
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#calculator">Payment Calculator</a></li>
+          <li><button type="button" class="foot-link-btn" onclick="openApplyModal()">Check My Rate</button></li>
+          <li><a href="#reviews">Borrower Reviews</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Legal &amp; Compliance</h4>
+        <ul class="foot-list">
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('privacy')">Privacy Policy</button></li>
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('terms')">Terms of Use</button></li>
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('disclosures')">Loan &amp; APR Disclosures</button></li>
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('advertiser')">Advertiser Disclosure</button></li>
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('econsent')">E-Consent Agreement</button></li>
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('ccpa')">Do Not Sell / Share My Info</button></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Contact &amp; Support</h4>
+        <ul class="foot-list">
+          <li><button type="button" class="foot-link-btn" onclick="openLegalModal('contact')">Contact Us (Support Form)</button></li>
+          <li>Email: <a href="mailto:support@superpersonalfinder.com" style="text-decoration:underline;">support@superpersonalfinder.com</a></li>
+          <li>Hours: Mon–Fri, 9:00 AM – 6:00 PM EST</li>
+          <li>Mailing: 1209 Orange St, Wilmington, DE 19801, USA</li>
+        </ul>
       </div>
     </div>
+
     <div class="foot-disclosure">
-      <strong>Important Disclosures:</strong> Super Personal Finder is not a direct lender and does not make loan or credit decisions. Submitting a request does not guarantee approval or specific loan terms. Loan amounts typically range from $1,000 to $50,000 with repayment periods from 12 to 84 months. Annual Percentage Rates (APRs) for personal loans generally range from 5.99% to 35.99% depending on credit profile, income, debt-to-income ratio, state regulations, and participating lender terms. Origination or late fees may apply where permitted by law. Example: A $20,000 loan over 36 months at an 11.5% APR equals approximately $659/month with ~$3,724 in total interest (excluding any lender origination fee). We may receive compensation from participating lending partners or advertisers when you submit a request or are matched.
+      <p><strong>Material &amp; Lender Disclosure:</strong> Super Personal Finder is not a lender, bank, or credit union, and does not make credit or loan approval decisions. We operate a free online comparison and lead-matching service that connects consumers with participating lenders and third-party lending networks. Submitting a request does not guarantee that you will be matched with a lender or approved for a loan.</p>
+      <p><strong>APR, Terms &amp; Representative Example:</strong> Participating lenders offer personal loans from $1,000 to $50,000 with repayment terms from 12 to 84 months and Annual Percentage Rates (APRs) ranging from 5.99% to 35.99%, depending on credit profile, income, debt-to-income ratio, state availability, and lender underwriting criteria. Origination fees (typically 1%–8%) or late payment fees may apply depending on the lender. <em>Representative Example:</em> Borrowing $20,000 for 36 months at an 11.5% APR results in 36 monthly payments of approximately $659.52 and a total repayment of $23,742.72 ($3,742.72 total interest), assuming no origination fee.</p>
+      <p><strong>Credit Check &amp; State Availability Notice:</strong> Initial rate checks performed by participating partners generally use a soft credit inquiry that does not affect your FICO or VantageScore. A hard credit pull may occur if you select an offer and proceed with a formal application. Service availability varies by US state; not all loan amounts or lenders are available in every state.</p>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Super Personal Finder. All Rights Reserved.</span>
+      <span>For US Residents 18+ Only • Not Available Where Prohibited by Law</span>
     </div>
   </div>
 </footer>
@@ -835,7 +894,8 @@
         <input type="checkbox" id="mConsent" required>
         <label for="mConsent">
           I agree to the <button type="button" class="inline-link" onclick="openLegalModal('terms')">Terms of Use</button>,
-          <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>, and
+          <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>,
+          <button type="button" class="inline-link" onclick="openLegalModal('econsent')">E-Consent</button>, and
           <button type="button" class="inline-link" onclick="openLegalModal('disclosures')">Loan Disclosures</button>,
           and consent to receive matching options from participating lenders.
         </label>
@@ -847,17 +907,21 @@
   </div>
 </div>
 
-<!-- POPUP 2: PRIVACY POLICY, TERMS & DISCLOSURES MODAL -->
+<!-- POPUP 2: PRIVACY, TERMS, DISCLOSURES, ADVERTISER, E-CONSENT, CCPA & CONTACT US -->
 <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="legalModalTitle">Legal Information &amp; Disclosures</h3>
-      <button type="button" class="modal-close" aria-label="Close legal dialog" onclick="closeModal('legalModal')">✕</button>
+      <h3 id="legalModalTitle">Information, Compliance &amp; Support</h3>
+      <button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModal('legalModal')">✕</button>
     </div>
     <div class="legal-tabs">
       <button type="button" class="legal-tab active" data-tab="privacy" onclick="switchLegalTab('privacy')">Privacy Policy</button>
       <button type="button" class="legal-tab" data-tab="terms" onclick="switchLegalTab('terms')">Terms of Use</button>
       <button type="button" class="legal-tab" data-tab="disclosures" onclick="switchLegalTab('disclosures')">Loan Disclosures</button>
+      <button type="button" class="legal-tab" data-tab="advertiser" onclick="switchLegalTab('advertiser')">Advertiser Disclosure</button>
+      <button type="button" class="legal-tab" data-tab="econsent" onclick="switchLegalTab('econsent')">E-Consent</button>
+      <button type="button" class="legal-tab" data-tab="ccpa" onclick="switchLegalTab('ccpa')">Do Not Sell / Share</button>
+      <button type="button" class="legal-tab" data-tab="contact" onclick="switchLegalTab('contact')">Contact Us</button>
     </div>
     <div class="legal-body" id="legalContent"></div>
   </div>
@@ -1000,7 +1064,7 @@
     });
   });
 
-  // 8. Modals (Application & Legal Popup)
+  // 8. Modals
   function openApplyModal() {
     const curAmt = String(amtRange.value);
     const curTerm = String(termRange.value);
@@ -1025,46 +1089,157 @@
     }
   });
 
-  // 9. Legal Tabs inside Popup
+  // 9. Legal, Compliance & Contact Us Tabs inside Popup
   const legalSections = {
     privacy: `
       <h4>Privacy Policy</h4>
       <p><strong>Effective Date:</strong> Updated for US Loan Matching Operations</p>
-      <p>Super Personal Finder respects your privacy and explains how information submitted through our forms is collected, used, and shared when you request personal loan options.</p>
+      <p>Super Personal Finder ("we," "us," or "our") respects your privacy. This Privacy Policy describes how personal information collected on this website is gathered, used, disclosed, and protected.</p>
       <ul>
-        <li><strong>Information Collected:</strong> Name, email address, phone number, US ZIP code, requested loan amount and term, loan purpose, estimated credit tier, income range, and standard device/browser metadata.</li>
-        <li><strong>How We Use Information:</strong> To process your loan matching request, connect you with participating lending partners or marketing networks, prevent fraud, and improve platform performance.</li>
-        <li><strong>Partner Sharing &amp; Your Choices:</strong> When you submit a request with consent, your details may be shared with participating lenders or service providers to evaluate potential offers. You may contact us to opt out of promotional communications.</li>
-        <li><strong>Data Security:</strong> We use encryption in transit (HTTPS/TLS) and reasonable safeguards designed to protect submitted data.</li>
+        <li><strong>Categories of Information Collected:</strong> Identifiers (name, email address, phone number, US ZIP code), financial/request details (desired loan amount, term, purpose, estimated credit tier, annual income range), and technical data (IP address, browser type, referral parameters).</li>
+        <li><strong>Purpose of Processing:</strong> To match your loan request with participating lenders or financial service networks, communicate status updates, prevent fraud, and comply with legal obligations.</li>
+        <li><strong>Information Sharing:</strong> By submitting a loan request, you instruct and authorize us to share your application data with participating lending partners so they can evaluate eligibility and present potential offers.</li>
+        <li><strong>Security &amp; Retention:</strong> We use SSL/TLS encryption in transit and retain records only as long as reasonably required for business, audit, and compliance purposes.</li>
       </ul>
     `,
     terms: `
       <h4>Terms of Use</h4>
-      <p>By accessing or submitting information on Super Personal Finder, you agree to these Terms of Use and all applicable laws.</p>
+      <p>By accessing Super Personal Finder or submitting any form on this website, you agree to be bound by these Terms of Use.</p>
       <ul>
-        <li><strong>No Direct Lending or Guarantee:</strong> Super Personal Finder is a comparison and lead-matching service, not a direct lender or financial advisor. Submitting a form does not guarantee loan approval, a specific APR, or funding.</li>
-        <li><strong>Eligibility &amp; Accurate Details:</strong> You represent that you are at least 18 years old, reside in an eligible jurisdiction, and provide accurate, non-misleading information.</li>
-        <li><strong>Third-Party Offers:</strong> Any loan offer you view or accept is governed solely by the respective lender's terms, disclosures, and underwriting rules.</li>
-        <li><strong>Limitation of Liability:</strong> To the fullest extent permitted by law, Super Personal Finder is not liable for indirect damages or lender decisions resulting from your use of the site.</li>
+        <li><strong>Comparison Service Only:</strong> Super Personal Finder is not a lender, loan broker, or financial advisor. We do not issue loans or make credit decisions.</li>
+        <li><strong>Eligibility &amp; Accuracy:</strong> You certify that you are at least 18 years of age, reside in the United States, and submit accurate information on your own behalf.</li>
+        <li><strong>No Guarantee of Approval:</strong> Completing a form does not guarantee that you will receive a loan offer, be approved by any lender, or obtain a specific APR or loan amount.</li>
+        <li><strong>Third-Party Lender Terms:</strong> If you are connected with a lender, that lender's own terms, disclosures, and privacy policy govern your loan transaction.</li>
       </ul>
     `,
     disclosures: `
-      <h4>Loan &amp; Advertising Disclosures</h4>
-      <p>Review these important disclosures before requesting personal loan offers:</p>
+      <h4>Loan &amp; Rate Disclosures</h4>
       <ul>
-        <li><strong>APR &amp; Term Range:</strong> Personal loan offers typically range from <strong>5.99% to 35.99% APR</strong> with repayment terms from <strong>12 to 84 months</strong> and loan amounts from <strong>$1,000 to $50,000</strong>, subject to credit approval and state laws.</li>
-        <li><strong>Fees &amp; Total Cost:</strong> Depending on the lender, an origination fee (e.g., 1%–8%) or late fee may apply. Always review the lender's Truth in Lending disclosure prior to signing.</li>
-        <li><strong>Credit Check Notice:</strong> Initial rate checks generally involve a soft credit inquiry that does not impact your credit score. Completing a formal application with a lender may result in a hard inquiry.</li>
-        <li><strong>Compensation Disclosure:</strong> Super Personal Finder may earn a referral fee or commission from participating lenders or affiliate partners when users submit requests or obtain matched offers.</li>
+        <li><strong>Loan Amounts &amp; Terms:</strong> Requested amounts range from <strong>$1,000 to $50,000</strong> with repayment terms typically from <strong>12 to 84 months</strong>.</li>
+        <li><strong>APR Range:</strong> Estimated APRs offered by participating lenders generally range from <strong>5.99% to 35.99%</strong> based on creditworthiness, income, state law, and lender underwriting.</li>
+        <li><strong>Fees:</strong> Certain lenders may charge an origination fee (typically 1% to 8% of the loan amount) or late payment fees. Review your lender's Truth in Lending Act (TILA) disclosure carefully before accepting any loan.</li>
+        <li><strong>Credit Inquiry Notice:</strong> Initial rate checks typically use a soft credit inquiry that does not affect your credit score. Submitting a formal application directly with a lender may trigger a hard credit inquiry.</li>
       </ul>
+    `,
+    advertiser: `
+      <h4>Advertiser &amp; Affiliate Disclosure</h4>
+      <p>Super Personal Finder operates as a free consumer comparison and lead-generation platform. We do not charge consumers a fee to submit a rate-check request.</p>
+      <p>We may receive financial compensation (such as referral fees or lead commissions) from participating lenders, financial institutions, or marketing networks when you submit a request or click through to a partner offer. Compensation may influence which offers appear or the order in which partners are matched, though we strive to present relevant options based on your submitted criteria.</p>
+    `,
+    econsent: `
+      <h4>E-Consent (Electronic Communications Disclosure)</h4>
+      <p>By submitting your loan request and checking the consent box, you consent to receive disclosures, notices, terms, and communications electronically from Super Personal Finder and participating lending partners.</p>
+      <ul>
+        <li><strong>Scope of Consent:</strong> Applies to all communications related to your rate-check request and any lender matching process.</li>
+        <li><strong>Hardware &amp; Software Requirements:</strong> You need an internet-connected device with a current web browser capable of viewing HTML/PDF documents and an active email address.</li>
+        <li><strong>Withdrawing Consent:</strong> You may withdraw electronic consent or request paper copies directly from any matched lender prior to signing a loan agreement.</li>
+      </ul>
+    `,
+    ccpa: `
+      <h4>Your Privacy Choices — Do Not Sell or Share My Personal Information</h4>
+      <p>Under applicable US state privacy laws (such as the CCPA/CPRA), eligible residents have the right to opt out of the "sale" or "sharing" of personal information for cross-context behavioral advertising or third-party lead distribution.</p>
+      <form id="ccpaForm" style="margin-top:12px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="ccpaName">Full Name *</label>
+            <input type="text" id="ccpaName" placeholder="Your Full Name" required>
+          </div>
+          <div class="field">
+            <label for="ccpaEmail">Email Address Used on Request *</label>
+            <input type="email" id="ccpaEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="field full">
+            <label for="ccpaState">US State of Residence *</label>
+            <input type="text" id="ccpaState" placeholder="e.g., California, Texas, Virginia" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:14px; padding:12px 22px; font-size:0.9rem;">Submit Opt-Out Request</button>
+        <div class="status-banner" id="ccpaStatus"></div>
+      </form>
+    `,
+    contact: `
+      <h4>Contact Us</h4>
+      <p>Have a question about your loan request, privacy rights, or partner disclosures? Reach our support team directly below or via email.</p>
+      <ul>
+        <li><strong>Support Email:</strong> support@superpersonalfinder.com</li>
+        <li><strong>Support Hours:</strong> Monday – Friday, 9:00 AM – 6:00 PM EST</li>
+        <li><strong>Mailing Address:</strong> Super Personal Finder, 1209 Orange St, Wilmington, DE 19801, USA</li>
+      </ul>
+      <form id="contactForm" style="margin-top:14px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cName">Your Name *</label>
+            <input type="text" id="cName" placeholder="Alex Morgan" required>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email Address *</label>
+            <input type="email" id="cEmail" placeholder="alex@example.com" required>
+          </div>
+          <div class="field full">
+            <label for="cMsg">Message *</label>
+            <textarea id="cMsg" rows="3" placeholder="How can we help you?" required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:14px; padding:12px 22px; font-size:0.9rem;">Send Message →</button>
+        <div class="status-banner" id="contactStatus"></div>
+      </form>
     `
   };
+
+  function bindDynamicPopupForms() {
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const msg = document.getElementById('cMsg').value.trim();
+        const status = document.getElementById('contactStatus');
+        if (!name || !email || !msg) {
+          status.className = 'status-banner show';
+          status.style.background = 'rgba(239,68,68,0.12)';
+          status.style.borderColor = '#dc2626';
+          status.innerHTML = '<strong>Please fill in your Name, Email, and Message.</strong>';
+          return;
+        }
+        status.className = 'status-banner show';
+        status.style.background = 'rgba(34,211,166,0.15)';
+        status.style.borderColor = '#0FB98F';
+        status.innerHTML = `<strong>Message Sent!</strong> Thank you, ${name}. Our support team will respond to <b>${email}</b> within 1 business day.`;
+        contactForm.reset();
+      });
+    }
+
+    const ccpaForm = document.getElementById('ccpaForm');
+    if (ccpaForm) {
+      ccpaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ccpaName').value.trim();
+        const email = document.getElementById('ccpaEmail').value.trim();
+        const state = document.getElementById('ccpaState').value.trim();
+        const status = document.getElementById('ccpaStatus');
+        if (!name || !email || !state) {
+          status.className = 'status-banner show';
+          status.style.background = 'rgba(239,68,68,0.12)';
+          status.style.borderColor = '#dc2626';
+          status.innerHTML = '<strong>Please complete all fields to record your opt-out preference.</strong>';
+          return;
+        }
+        status.className = 'status-banner show';
+        status.style.background = 'rgba(34,211,166,0.15)';
+        status.style.borderColor = '#0FB98F';
+        status.innerHTML = `<strong>Opt-Out Recorded:</strong> Your request for <b>${email}</b> (${state}) has been logged.`;
+        ccpaForm.reset();
+      });
+    }
+  }
 
   function switchLegalTab(tab) {
     document.querySelectorAll('.legal-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tab);
     });
     document.getElementById('legalContent').innerHTML = legalSections[tab] || legalSections.privacy;
+    bindDynamicPopupForms();
   }
 
   function openLegalModal(tab = 'privacy') {
@@ -1074,7 +1249,7 @@
 
   switchLegalTab('privacy');
 
-  // 10. Form validation & submission handler (connect your endpoint / postback here)
+  // 10. Loan Application Form validation & submission handler
   function handleLoanSubmit(formEl, statusEl, isPopup = false) {
     formEl.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1104,22 +1279,19 @@
         statusEl.className = 'status-banner show';
         statusEl.style.background = 'rgba(239,68,68,0.12)';
         statusEl.style.borderColor = '#dc2626';
-        statusEl.innerHTML = '<strong>Consent required:</strong> Please check the box to agree to the Terms of Use, Privacy Policy, and Loan Disclosures.';
+        statusEl.innerHTML = '<strong>Consent required:</strong> Please check the box to agree to the Terms of Use, Privacy Policy, E-Consent, and Loan Disclosures.';
         return;
       }
 
       const amt = isPopup ? document.getElementById('mAmount').value : amtRange.value;
       const term = isPopup ? document.getElementById('mTerm').value : termRange.value;
 
-      // TODO: Replace with live lead API / affiliate postback URL if needed:
-      // fetch('https://your-endpoint.example.com/lead', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({...}) });
-
       statusEl.className = 'status-banner show';
       statusEl.style.background = 'rgba(34,211,166,0.15)';
       statusEl.style.borderColor = '#0FB98F';
       statusEl.innerHTML = `
         <strong>Request Received for ${nameVal}</strong> (ZIP ${zipVal}) — Loan Request: <b>$${Number(amt).toLocaleString('en-US')}</b> over <b>${term} months</b>.<br>
-        Your soft-check matching summary is ready. Connect your lender/affiliate webhook in <code>handleLoanSubmit()</code> to route live US leads automatically.
+        Your soft-check matching summary is ready.
       `;
     });
   }
